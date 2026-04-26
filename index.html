@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Pradhitha 🎉</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  overflow: hidden;
+  background: radial-gradient(circle, #ffccff, #ccffff, #ffffcc);
+}
+
+/* CHAOTIC DECORATIONS */
+.decor {
+  position: absolute;
+  font-size: 30px;
+  animation: float 5s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+  from { transform: translateY(0px) rotate(0deg); }
+  to { transform: translateY(50px) rotate(360deg); }
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  text-align: center;
+  z-index: 10;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: hotpink;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* PAGE 2 */
+#page2 {
+  display: none;
+  text-align: center;
+  color: white;
+  font-size: 30px;
+}
+
+/* CAT POP EFFECT */
+.cat {
+  position: absolute;
+  width: 200px;
+  animation: popBounce 1.2s ease;
+}
+
+@keyframes popBounce {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1.3) rotate(20deg); opacity: 1; }
+  70% { transform: scale(0.9) rotate(-10deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CHAOTIC EMOJIS -->
+<script>
+const emojis = ['🎈','🎉','🎂','✨','🎊','💖','🍰','🥳'];
+for(let i=0;i<70;i++){
+  let el = document.createElement('div');
+  el.className = 'decor';
+  el.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.top = Math.random()*100 + 'vh';
+  el.style.left = Math.random()*100 + 'vw';
+  document.body.appendChild(el);
+}
+</script>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <h1>Happiesttt Birthday PRADHITHA 💖</h1>
+  <p>Scan in Spotify 🎶</p>
+
+  <!-- SPOTIFY CODE -->
+  <img src="https://scannables.scdn.co/uri/plain/png/000000/white/640/spotify:track:3nqQXoyQOWXiESFLlDF1hG" width="300">
+
+  <br><br>
+  <button onclick="goToPage2()">Next Surprise 🎁</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+  <h1>Tap the screen 💫</h1>
+</div>
+
+<script>
+function goToPage2(){
+  document.getElementById('popup').style.display='none';
+  document.getElementById('page2').style.display='block';
+}
+
+/* YOUR CAT IMAGES */
+const catImages = [
+  "cat1.gif",
+  "cat2.jpg",
+  "cat3.jpeg",
+  "cat4.webp",
+  "cat5.jpeg",
+  "cat6.jpeg",
+  "cat7.jpeg"
+];
+
+let index = 0;
+
+document.body.addEventListener('click', function(){
+  if(document.getElementById('page2').style.display === 'block'){
+    showCat();
+  }
+});
+
+function showCat(){
+  let cat = document.createElement('img');
+  cat.src = catImages[index % catImages.length];
+  cat.className = 'cat';
+
+  cat.style.top = Math.random()*70 + 'vh';
+  cat.style.left = Math.random()*70 + 'vw';
+
+  document.body.appendChild(cat);
+
+  setTimeout(()=>{
+    cat.remove();
+  },1500);
+
+  index++;
+}
+</script>
+
+</body>
+</html>
